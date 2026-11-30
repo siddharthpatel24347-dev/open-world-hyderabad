@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPEN WORLD CITY – 3D ADVENTURE</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading">LOADING CITY...</div>
+
+  <div id="hud">
+    <div class="brand">OPEN WORLD CITY <span>3D ADVENTURE</span></div>
+    <div class="status">
+      <span id="clock">DAY</span>
+      <span id="speed">SPEED 0</span>
+    </div>
+    <div class="mission">
+      <b>FREE ROAM</b>
+      <p>Explore the city. Your adventure starts here.</p>
+    </div>
+    <div class="controls">
+      <b>CONTROLS</b>
+      <p>W A S D — Move</p>
+      <p>Mouse drag — Rotate camera</p>
+      <p>SHIFT — Run</p>
+      <p>N — Day / Night</p>
+    </div>
+  </div>
+
+  <button id="dayNight">DAY / NIGHT</button>
+  <div id="crosshair">+</div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
