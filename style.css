@@ -1,0 +1,153 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #111827;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+canvas {
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  padding: 22px;
+  z-index: 2;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 12px #000;
+}
+
+.brand span {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  color: #ff9d38;
+  letter-spacing: 4px;
+}
+
+.status {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  gap: 10px;
+}
+
+.status span {
+  padding: 10px 14px;
+  border: 1px solid #ffffff55;
+  border-radius: 8px;
+  background: #101827bb;
+  font-size: 12px;
+}
+
+.mission,
+.controls {
+  position: absolute;
+  bottom: 22px;
+  padding: 15px 18px;
+  background: #101827dd;
+  border: 1px solid #ffffff30;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.mission {
+  left: 22px;
+}
+
+.controls {
+  right: 22px;
+  line-height: 1.5;
+}
+
+.mission b {
+  color: #ff9d38;
+}
+
+.mission p,
+.controls p {
+  margin: 6px 0 0;
+  color: #d1d5db;
+}
+
+#dayNight {
+  position: fixed;
+  top: 85px;
+  right: 22px;
+  z-index: 3;
+  border: 1px solid #ffffff55;
+  background: #101827dd;
+  color: white;
+  padding: 11px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#dayNight:hover {
+  background: #ff8b27;
+}
+
+#crosshair {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffffaa;
+  font-size: 22px;
+  pointer-events: none;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: #101827;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+@media (max-width: 650px) {
+  #hud {
+    padding: 12px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .mission {
+    bottom: 12px;
+    left: 12px;
+  }
+
+  .controls {
+    display: none;
+  }
+
+  .status {
+    top: 12px;
+    right: 12px;
+  }
+
+  #dayNight {
+    top: 65px;
+    right: 12px;
+  }
+}
