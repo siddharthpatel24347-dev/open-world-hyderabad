@@ -1,147 +1,1651 @@
 
+/* ============================================================
+   OPEN WORLD: HYDERABAD
+   Premium Game Interface
+   Main stylesheet
+   ============================================================ */
+
+/* -------------------- ROOT VARIABLES -------------------- */
+
+:root {
+    --background: #080b10;
+    --background-soft: #101722;
+    --panel: rgba(13, 19, 28, 0.91);
+    --panel-light: rgba(24, 32, 44, 0.94);
+    --panel-border: rgba(255, 255, 255, 0.12);
+
+    --text: #f5f7fa;
+    --text-soft: #a9b3c2;
+    --text-muted: #758195;
+
+    --accent: #f3b94f;
+    --accent-light: #ffda83;
+    --accent-dark: #9d7028;
+
+    --success: #54d18a;
+    --danger: #f06c65;
+    --info: #6ca9ef;
+
+    --radius-small: 8px;
+    --radius-medium: 14px;
+    --radius-large: 22px;
+
+    --shadow:
+        0 20px 70px rgba(0, 0, 0, 0.4);
+
+    --transition:
+        180ms ease;
+
+    --font:
+        Inter,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    --interface-scale: 1;
+}
+
+/* -------------------- RESET -------------------- */
+
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--background);
 }
 
 body {
-  margin: 0;
-  overflow: hidden;
-  background: #101820;
-  color: white;
-  font-family: Arial, sans-serif;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    color: var(--text);
+    background: var(--background);
+    font-family: var(--font);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }
 
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+img,
 canvas {
-  display: block;
+    display: block;
+    max-width: 100%;
 }
 
-#loading {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: #101820;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-#loading h1 {
-  letter-spacing: 5px;
+/* -------------------- MAIN GAME CONTAINER -------------------- */
+
+#gameScreen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111820;
+    display: none;
+    isolation: isolate;
 }
 
-#loading p {
-  color: #ffad50;
+#gameCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    outline: none;
+    touch-action: none;
 }
+
+/* -------------------- MAIN MENU -------------------- */
+
+#mainMenu {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 8%;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 8, 13, 0.96) 0%,
+            rgba(5, 8, 13, 0.82) 38%,
+            rgba(5, 8, 13, 0.24) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(5, 8, 13, 0.72),
+            transparent 65%
+        );
+
+    background-color: #111820;
+}
+
+#mainMenu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 78% 40%,
+            rgba(243, 185, 79, 0.12),
+            transparent 35%
+        );
+}
+
+#mainMenu::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--accent);
+}
+
+.menu-content {
+    position: relative;
+    z-index: 2;
+    width: min(600px, 100%);
+}
+
+.menu-eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.menu-title {
+    color: #ffffff;
+    font-size: clamp(42px, 7vw, 90px);
+    line-height: 0.96;
+    font-weight: 900;
+    letter-spacing: -4px;
+    text-transform: uppercase;
+    text-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.menu-title span {
+    display: block;
+    color: var(--accent);
+}
+
+.menu-description {
+    max-width: 420px;
+    margin-top: 26px;
+    color: #bac3ce;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.menu-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+    margin-top: 38px;
+}
+
+.menu-footer {
+    position: absolute;
+    left: 8%;
+    bottom: 35px;
+    z-index: 2;
+    color: #85909e;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* -------------------- BUTTON BASE -------------------- */
+
+.game-button {
+    min-width: 190px;
+    min-height: 48px;
+    padding: 14px 22px;
+    border-radius: var(--radius-small);
+
+    color: #17130b;
+    background: var(--accent);
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+.game-button:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+    box-shadow:
+        0 10px 28px rgba(243, 185, 79, 0.2);
+}
+
+.game-button:active {
+    transform: translateY(0);
+}
+
+.game-button.secondary {
+    color: #f3f5f8;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.game-button.secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.game-button.danger {
+    color: white;
+    background: #a9433d;
+}
+
+.game-button.danger:hover {
+    background: #d04d45;
+}
+
+.game-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* -------------------- HUD -------------------- */
 
 #hud {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  padding: 22px;
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    display: none;
 }
 
-.logo {
-  font-size: 22px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  text-shadow: 0 2px 8px black;
+#hud button,
+#hud input,
+#hud .interactive {
+    pointer-events: auto;
 }
 
-.logo span {
-  display: block;
-  color: #ffad50;
-  font-size: 11px;
-  margin-top: 5px;
+/* -------------------- TOP HUD -------------------- */
+
+.hud-top {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    right: 28px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
 }
 
-.stats {
-  position: absolute;
-  right: 22px;
-  top: 22px;
-  display: flex;
-  gap: 10px;
+.hud-location {
+    padding: 13px 17px;
+    min-width: 190px;
+
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-medium);
+
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px);
 }
 
-.stats span {
-  background: #101820cc;
-  padding: 12px 15px;
-  border: 1px solid #ffffff55;
-  border-radius: 8px;
+.hud-location-label {
+    display: block;
+    margin-bottom: 5px;
+
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
-.mission,
-.controls {
-  position: absolute;
-  bottom: 22px;
-  background: #101820dd;
-  border: 1px solid #ffffff44;
-  padding: 15px 20px;
-  border-radius: 8px;
-  font-size: 12px;
-  line-height: 1.7;
+#location {
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
 }
 
-.mission {
-  left: 22px;
+.hud-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.mission b {
-  color: #ffad50;
+.hud-stat {
+    min-width: 105px;
+    padding: 12px 15px;
+
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-medium);
+
+    backdrop-filter: blur(16px);
 }
 
-.mission p {
-  margin: 4px 0 0;
+.hud-stat-label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
 }
 
-.controls {
-  right: 22px;
+.hud-stat-value {
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
 }
 
-#nightButton {
-  position: fixed;
-  right: 22px;
-  top: 85px;
-  z-index: 3;
-  background: #172432;
-  color: white;
-  border: 1px solid #ffffff55;
-  border-radius: 7px;
-  padding: 12px 18px;
-  cursor: pointer;
+/* -------------------- SPEED -------------------- */
+
+#speed {
+    color: var(--accent);
+    font-size: 19px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
 }
+
+.speed-panel {
+    position: absolute;
+    right: 30px;
+    bottom: 35px;
+
+    width: 140px;
+    padding: 18px;
+
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-large);
+
+    backdrop-filter: blur(20px);
+    box-shadow: var(--shadow);
+}
+
+.speed-label {
+    color: var(--text-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.speed-number {
+    margin-top: 8px;
+    color: var(--accent);
+    font-size: 26px;
+    font-weight: 900;
+}
+
+/* -------------------- PAUSE BUTTON -------------------- */
+
+#pauseButton {
+    width: 44px;
+    height: 44px;
+
+    display: grid;
+    place-items: center;
+
+    color: white;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+
+    font-size: 19px;
+    backdrop-filter: blur(15px);
+
+    transition: var(--transition);
+}
+
+#pauseButton:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* -------------------- LOCATION INFORMATION -------------------- */
+
+#locationInfo {
+    position: absolute;
+    top: 105px;
+    left: 28px;
+
+    padding: 10px 14px;
+
+    color: var(--text-soft);
+    background: rgba(8, 12, 18, 0.75);
+    border-left: 3px solid var(--accent);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#locationName {
+    color: white;
+}
+
+/* -------------------- MISSION PANEL -------------------- */
+
+#missionPanel {
+    position: absolute;
+    left: 28px;
+    bottom: 35px;
+
+    width: min(310px, calc(100% - 56px));
+    padding: 18px;
+
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-medium);
+
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow);
+}
+
+.mission-label {
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#missionTitle {
+    margin-top: 9px;
+    color: white;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+#missionDescription {
+    margin-top: 8px;
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* -------------------- VEHICLE PANEL -------------------- */
+
+#vehiclePanel {
+    position: absolute;
+    right: 28px;
+    bottom: 145px;
+
+    min-width: 200px;
+    padding: 15px;
+
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-medium);
+
+    backdrop-filter: blur(15px);
+}
+
+#vehicleName {
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+#vehicleStatus {
+    margin-top: 6px;
+    color: var(--text-soft);
+    font-size: 11px;
+}
+
+/* -------------------- MINIMAP -------------------- */
+
+#mapPanel {
+    position: absolute;
+    right: 28px;
+    top: 110px;
+
+    width: 205px;
+    padding: 11px;
+
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-large);
+
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+}
+
+.map-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.map-title {
+    color: white;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+#mapLocation {
+    color: var(--accent);
+    font-size: 9px;
+    font-weight: 700;
+}
+
+#miniMap {
+    width: 180px;
+    height: 180px;
+    max-width: 100%;
+
+    background: #26332c;
+    border-radius: 10px;
+}
+
+/* -------------------- CROSSHAIR -------------------- */
+
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 18px;
+    height: 18px;
+
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+#crosshair::before,
+#crosshair::after {
+    content: "";
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+#crosshair::before {
+    top: 8px;
+    left: 0;
+    width: 18px;
+    height: 2px;
+}
+
+#crosshair::after {
+    top: 0;
+    left: 8px;
+    width: 2px;
+    height: 18px;
+}
+
+/* -------------------- MESSAGE -------------------- */
+
+#message {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+
+    transform: translateX(-50%);
+    padding: 13px 22px;
+
+    color: white;
+    background: rgba(8, 12, 18, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    box-shadow: var(--shadow);
+}
+
+/* -------------------- NOTIFICATIONS -------------------- */
+
+#notifications {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+
+    transform: translateX(-50%);
+    padding: 12px 20px;
+
+    color: white;
+    background: rgba(15, 21, 29, 0.9);
+    border: 1px solid var(--panel-border);
+    border-radius: 9px;
+
+    font-size: 12px;
+    backdrop-filter: blur(15px);
+}
+
+/* -------------------- CONTROLS GUIDE -------------------- */
+
+#controlsGuide {
+    position: absolute;
+    left: 28px;
+    top: 145px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 14px;
+
+    color: var(--text-soft);
+    background: rgba(9, 14, 21, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+
+    font-size: 10px;
+    line-height: 1.5;
+
+    backdrop-filter: blur(12px);
+}
+
+#controlsGuide strong {
+    color: white;
+}
+
+.key {
+    display: inline-grid;
+    min-width: 23px;
+    height: 23px;
+    padding: 0 5px;
+
+    place-items: center;
+
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 5px;
+
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* -------------------- DAY NIGHT BUTTON -------------------- */
+
+#dayNightButton {
+    position: absolute;
+    right: 28px;
+    top: 330px;
+
+    min-width: 100px;
+    padding: 12px 15px;
+
+    color: var(--accent);
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+
+    backdrop-filter: blur(15px);
+}
+
+#dayNightButton:hover {
+    border-color: var(--accent);
+}
+
+/* -------------------- PAUSE MENU -------------------- */
+
+#pauseMenu {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(2, 5, 9, 0.83);
+    backdrop-filter: blur(12px);
+}
+
+.pause-card {
+    width: min(430px, 100%);
+    padding: 35px;
+
+    background: #111923;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+}
+
+.pause-heading {
+    margin-bottom: 10px;
+    color: white;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.pause-subtitle {
+    margin-bottom: 25px;
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+.pause-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.pause-actions button {
+    width: 100%;
+}
+
+/* -------------------- SETTINGS MENU -------------------- */
+
+#settingsMenu {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(2, 5, 9, 0.88);
+    backdrop-filter: blur(14px);
+}
+
+.settings-card {
+    width: min(560px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 30px;
+
+    background: #111923;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow);
+}
+
+.settings-title {
+    margin-bottom: 7px;
+    color: white;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.settings-description {
+    margin-bottom: 25px;
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.setting-row {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    margin-bottom: 24px;
+}
+
+.setting-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.setting-value {
+    color: var(--accent);
+    font-size: 11px;
+}
+
+.setting-row input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.settings-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.settings-actions button {
+    flex: 1;
+}
+
+/* -------------------- CITY MENU -------------------- */
+
+#cityMenu {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(2, 5, 9, 0.85);
+    backdrop-filter: blur(12px);
+}
+
+.city-card {
+    width: min(650px, 100%);
+    max-height: 85vh;
+    overflow-y: auto;
+
+    padding: 30px;
+
+    background: #111923;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-large);
+}
+
+.city-title {
+    color: white;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.city-description {
+    margin-top: 10px;
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.city-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.city-item {
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+}
+
+.city-item h3 {
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.city-item p {
+    margin-top: 7px;
+    color: var(--text-soft);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* -------------------- ABOUT MENU -------------------- */
+
+#aboutMenu {
+    position: fixed;
+    inset: 0;
+    z-index: 36;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(2, 5, 9, 0.88);
+    backdrop-filter: blur(12px);
+}
+
+.about-card {
+    width: min(500px, 100%);
+    padding: 32px;
+
+    background: #111923;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius-large);
+}
+
+.about-title {
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.about-text {
+    margin: 15px 0 25px;
+    color: var(--text-soft);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* -------------------- LOADING SCREEN -------------------- */
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: #080c12;
+}
+
+.loading-logo {
+    color: white;
+    font-size: clamp(25px, 5vw, 48px);
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-align: center;
+}
+
+.loading-logo span {
+    color: var(--accent);
+}
+
+.loading-subtitle {
+    margin-top: 13px;
+    color: var(--text-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.loading-spinner {
+    width: 38px;
+    height: 38px;
+    margin-top: 35px;
+
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+
+    animation: spin 0.8s linear infinite;
+}
+
+#loadingText {
+    margin-top: 18px;
+    color: var(--text-soft);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* -------------------- ERROR SCREEN -------------------- */
 
 #error {
-  position: fixed;
-  left: 50%;
-  bottom: 15px;
-  transform: translateX(-50%);
-  color: #ffb0a5;
-  background: #301b1bcc;
-  padding: 10px;
-  display: none;
-  z-index: 5;
-  max-width: 90%;
-  font-size: 12px;
-}
+    position: fixed;
+    inset: 0;
+    z-index: 200;
 
-@media(max-width: 600px) {
-  #hud {
-    padding: 12px;
-  }
-
-  .controls {
     display: none;
-  }
+    align-items: center;
+    justify-content: center;
 
-  .mission {
-    left: 12px;
-    bottom: 12px;
-  }
-
-  .stats {
-    top: 12px;
-    right: 12px;
-  }
+    padding: 20px;
+    background: rgba(5, 8, 13, 0.95);
 }
+
+.error-card {
+    width: min(480px, 100%);
+    padding: 30px;
+
+    background: #181b22;
+    border: 1px solid rgba(240, 108, 101, 0.4);
+    border-radius: var(--radius-large);
+}
+
+.error-title {
+    color: var(--danger);
+    font-size: 23px;
+    font-weight: 900;
+}
+
+#errorText {
+    margin: 16px 0 25px;
+    color: var(--text-soft);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* -------------------- MOBILE CONTROLS -------------------- */
+
+.mobile-controls {
+    position: absolute;
+    left: 20px;
+    bottom: 25px;
+    z-index: 10;
+
+    display: none;
+    align-items: flex-end;
+    gap: 12px;
+
+    pointer-events: none;
+}
+
+.mobile-controls button {
+    pointer-events: auto;
+}
+
+.mobile-dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 48px);
+    grid-template-rows: repeat(3, 48px);
+    gap: 5px;
+}
+
+.mobile-dpad button {
+    display: grid;
+    place-items: center;
+
+    color: white;
+    background: rgba(10, 15, 23, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+
+    font-size: 19px;
+    font-weight: 900;
+
+    backdrop-filter: blur(12px);
+    touch-action: none;
+}
+
+.mobile-dpad button:active {
+    color: var(--accent);
+    background: rgba(243, 185, 79, 0.22);
+}
+
+#moveForward {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#moveLeft {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#moveBackward {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+#moveRight {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.mobile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mobile-action-button {
+    min-width: 75px;
+    min-height: 44px;
+    padding: 10px;
+
+    color: white;
+    background: rgba(10, 15, 23, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    touch-action: none;
+}
+
+.mobile-action-button:active {
+    background: rgba(243, 185, 79, 0.25);
+    color: var(--accent);
+}
+
+#mobilePause {
+    pointer-events: auto;
+}
+
+/* -------------------- GLASS EFFECTS -------------------- */
+
+.glass-panel {
+    background: rgba(12, 18, 27, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-panel-light {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    backdrop-filter: blur(15px);
+}
+
+/* -------------------- TYPOGRAPHY -------------------- */
+
+.text-accent {
+    color: var(--accent);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.text-danger {
+    color: var(--danger);
+}
+
+.text-info {
+    color: var(--info);
+}
+
+.uppercase {
+    text-transform: uppercase;
+}
+
+.letter-spacing {
+    letter-spacing: 2px;
+}
+
+.font-bold {
+    font-weight: 800;
+}
+
+/* -------------------- SCROLLBARS -------------------- */
+
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+*::-webkit-scrollbar-thumb {
+    background: rgba(243, 185, 79, 0.55);
+    border-radius: 20px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* -------------------- ANIMATIONS -------------------- */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.35s ease both;
+}
+
+.slide-up {
+    animation: slideUp 0.4s ease both;
+}
+
+.pulse {
+    animation: pulse 2s ease infinite;
+}
+
+/* -------------------- RESPONSIVE TABLETS -------------------- */
+
+@media (max-width: 1100px) {
+    .hud-stat {
+        min-width: 90px;
+        padding: 10px;
+    }
+
+    #mapPanel {
+        width: 190px;
+    }
+
+    #miniMap {
+        width: 164px;
+        height: 164px;
+    }
+
+    #controlsGuide {
+        top: 135px;
+    }
+}
+
+/* -------------------- RESPONSIVE MOBILE -------------------- */
+
+@media (max-width: 760px) {
+    #mainMenu {
+        padding: 9%;
+        justify-content: center;
+    }
+
+    .menu-title {
+        font-size: clamp(39px, 12vw, 66px);
+        letter-spacing: -2px;
+    }
+
+    .menu-description {
+        max-width: 320px;
+        font-size: 13px;
+    }
+
+    .menu-footer {
+        left: 9%;
+        right: 9%;
+        bottom: 20px;
+        font-size: 9px;
+    }
+
+    .hud-top {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        gap: 7px;
+    }
+
+    .hud-location {
+        min-width: 115px;
+        padding: 10px;
+    }
+
+    #location {
+        font-size: 12px;
+    }
+
+    .hud-right {
+        gap: 5px;
+    }
+
+    .hud-stat {
+        min-width: 65px;
+        padding: 9px 7px;
+    }
+
+    .hud-stat-label {
+        font-size: 7px;
+    }
+
+    .hud-stat-value {
+        font-size: 11px;
+    }
+
+    #pauseButton {
+        width: 36px;
+        height: 36px;
+    }
+
+    #mapPanel {
+        top: 80px;
+        right: 12px;
+        width: 135px;
+        padding: 7px;
+    }
+
+    #miniMap {
+        width: 119px;
+        height: 119px;
+    }
+
+    .map-title {
+        font-size: 8px;
+    }
+
+    #mapLocation {
+        font-size: 7px;
+    }
+
+    #locationInfo {
+        top: 75px;
+        left: 12px;
+        font-size: 9px;
+    }
+
+    #controlsGuide {
+        top: 120px;
+        left: 12px;
+        padding: 9px;
+        gap: 5px;
+        font-size: 8px;
+    }
+
+    #missionPanel {
+        left: 12px;
+        bottom: 15px;
+        width: 190px;
+        padding: 12px;
+    }
+
+    #missionTitle {
+        font-size: 13px;
+    }
+
+    #missionDescription {
+        font-size: 10px;
+    }
+
+    .speed-panel {
+        right: 12px;
+        bottom: 15px;
+        width: 105px;
+        padding: 12px;
+    }
+
+    .speed-number {
+        font-size: 21px;
+    }
+
+    #vehiclePanel {
+        right: 12px;
+        bottom: 125px;
+        min-width: 140px;
+    }
+
+    #dayNightButton {
+        right: 12px;
+        top: 225px;
+        min-width: 80px;
+        padding: 9px;
+        font-size: 9px;
+    }
+
+    .mobile-controls {
+        display: flex;
+        left: 12px;
+        bottom: 15px;
+    }
+
+    .mobile-dpad {
+        grid-template-columns: repeat(3, 39px);
+        grid-template-rows: repeat(3, 39px);
+        gap: 4px;
+    }
+
+    .mobile-dpad button {
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+    .mobile-action-button {
+        min-width: 61px;
+        min-height: 38px;
+        font-size: 8px;
+    }
+
+    #crosshair {
+        display: none;
+    }
+
+    .pause-card {
+        padding: 24px;
+    }
+
+    .pause-heading {
+        font-size: 25px;
+    }
+
+    .settings-card {
+        padding: 22px;
+    }
+
+    .city-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* -------------------- SMALL MOBILE -------------------- */
+
+@media (max-width: 420px) {
+    .hud-location {
+        min-width: 100px;
+    }
+
+    .hud-right .hud-stat:nth-child(2) {
+        display: none;
+    }
+
+    #mapPanel {
+        top: 75px;
+        width: 115px;
+    }
+
+    #miniMap {
+        width: 99px;
+        height: 99px;
+    }
+
+    #controlsGuide {
+        display: none;
+    }
+
+    #missionPanel {
+        width: 160px;
+    }
+
+    .mobile-dpad {
+        grid-template-columns: repeat(3, 34px);
+        grid-template-rows: repeat(3, 34px);
+    }
+
+    .mobile-dpad button {
+        font-size: 13px;
+    }
+
+    .mobile-action-button {
+        min-width: 52px;
+    }
+}
+
+/* -------------------- LANDSCAPE MOBILE -------------------- */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    #mainMenu {
+        padding: 4% 8%;
+    }
+
+    .menu-title {
+        font-size: 42px;
+    }
+
+    .menu-description {
+        margin-top: 10px;
+        font-size: 11px;
+    }
+
+    .menu-actions {
+        flex-direction: row;
+        margin-top: 18px;
+    }
+
+    .game-button {
+        min-height: 38px;
+        min-width: 140px;
+        padding: 10px;
+    }
+
+    #mapPanel {
+        top: 70px;
+        width: 115px;
+    }
+
+    #miniMap {
+        width: 99px;
+        height: 99px;
+    }
+
+    #controlsGuide {
+        display: none;
+    }
+
+    .mobile-controls {
+        bottom: 10px;
+    }
+
+    .mobile-dpad {
+        grid-template-columns: repeat(3, 34px);
+        grid-template-rows: repeat(3, 34px);
+    }
+
+    #missionPanel {
+        bottom: 10px;
+        padding: 9px;
+    }
+
+    .speed-panel {
+        bottom: 10px;
+    }
+}
+
+/* -------------------- REDUCED MOTION -------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* -------------------- ACCESSIBILITY -------------------- */
+
+button:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.no-pointer {
+    pointer-events: none !important;
+}
+
+.pointer-auto {
+    pointer-events: auto !important;
+}
+
+/* -------------------- END OF STYLESHEET -------------------- */
