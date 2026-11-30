@@ -3,45 +3,527 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OPEN WORLD CITY | Hyderabad</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="Explore Hyderabad in an original open-world city experience.">
+  <title>OPEN WORLD: HYDERABAD</title>
   <link rel="stylesheet" href="style.css">
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
 </head>
+
 <body>
-  <div id="loading">
-    <h1>OPEN WORLD CITY</h1>
-    <p id="loadingText">Loading environment...</p>
-  </div>
 
-  <div id="hud">
-    <div class="logo">OPEN WORLD <span>HYDERABAD</span></div>
-    <div class="stats">
-      <span id="clock">DAY</span>
-      <span id="speed">0 KM/H</span>
-    </div>
-    <div class="mission">
-      <b>FREE ROAM</b>
-      <p>Explore the city</p>
-    </div>
-    <div class="controls">
-      W A S D : Move<br>
-      SHIFT : Run<br>
-      Mouse : Camera<br>
-      N : Day / Night
-    </div>
-  </div>
+  <!-- APPLICATION ROOT -->
+  <main id="game">
 
-  <button id="nightButton">DAY / NIGHT</button>
-  <div id="error"></div>
+    <!-- LOADING SCREEN -->
+    <section id="loading" class="screen loading-screen">
+      <div class="loading-content">
+        <div class="loading-logo">OW<span>H</span></div>
+        <h1>OPEN WORLD</h1>
+        <h2>HYDERABAD</h2>
+        <div class="loading-track">
+          <div class="loading-progress"></div>
+        </div>
+        <p id="loadingText">Preparing city environment...</p>
+        <p class="loading-version">ORIGINAL CITY EXPERIENCE</p>
+      </div>
+    </section>
 
+    <!-- MAIN MENU -->
+    <section id="mainMenu" class="screen main-menu">
+
+      <header class="menu-header">
+        <div class="brand">
+          <span class="brand-symbol">H</span>
+          <div class="brand-text">
+            <strong>OPEN WORLD</strong>
+            <small>HYDERABAD</small>
+          </div>
+        </div>
+
+        <nav class="top-navigation">
+          <a href="#home">HOME</a>
+          <a href="#about">ABOUT</a>
+          <a href="#features">FEATURES</a>
+        </nav>
+
+        <div class="menu-status">
+          <span class="status-dot"></span>
+          CITY EXPERIENCE
+        </div>
+      </header>
+
+      <div id="home" class="hero-content">
+        <div class="hero-left">
+
+          <p class="hero-label">
+            AN ORIGINAL OPEN WORLD EXPERIENCE
+          </p>
+
+          <h1>
+            YOUR CITY.
+            <br>
+            YOUR JOURNEY.
+            <br>
+            <span>YOUR WORLD.</span>
+          </h1>
+
+          <p class="hero-description">
+            Discover the streets, explore the city,
+            and experience a new journey through Hyderabad.
+          </p>
+
+          <div class="main-actions">
+            <button id="startButton" class="primary-button">
+              <span>▶</span>
+              START GAME
+            </button>
+
+            <button id="continueButton" class="secondary-button">
+              CONTINUE
+            </button>
+          </div>
+
+          <div class="hero-footer">
+            <span>OPEN CITY</span>
+            <span class="footer-divider"></span>
+            <span>FREE ROAM</span>
+            <span class="footer-divider"></span>
+            <span>HYDERABAD</span>
+          </div>
+
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-card">
+            <div class="hero-card-top">
+              <span>01 / CITY EXPERIENCE</span>
+              <span>HYD</span>
+            </div>
+
+            <div class="hero-card-bottom">
+              <h2>EXPLORE</h2>
+              <p>Discover your surroundings.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MAIN MENU BOTTOM -->
+      <footer class="menu-footer">
+        <div>
+          <strong>OPEN WORLD: HYDERABAD</strong>
+          <small>Original independent game project</small>
+        </div>
+
+        <div class="footer-links">
+          <span>FREE ROAM</span>
+          <span>EXPLORATION</span>
+          <span>ADVENTURE</span>
+        </div>
+
+        <div class="footer-copyright">
+          © 2026 ORIGINAL PROJECT
+        </div>
+      </footer>
+
+    </section>
+
+    <!-- GAME INTERFACE -->
+    <section id="gameScreen" class="game-screen">
+
+      <!-- TOP HUD -->
+      <header id="hud" class="game-hud">
+
+        <div class="hud-left">
+          <div class="hud-logo">
+            <strong>OW</strong>
+            <span>HYDERABAD</span>
+          </div>
+
+          <div class="hud-location">
+            <small>CURRENT LOCATION</small>
+            <strong id="location">CITY CENTER</strong>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="game-time">
+            <small>LOCAL TIME</small>
+            <strong id="gameTime">12:00</strong>
+          </div>
+
+          <div class="weather-info">
+            <small>WEATHER</small>
+            <strong id="weather">CLEAR</strong>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="speed-display">
+            <strong id="speed">0</strong>
+            <small>KM/H</small>
+          </div>
+
+          <button id="pauseButton" class="hud-button">
+            PAUSE
+          </button>
+        </div>
+
+      </header>
+
+      <!-- LOCATION INFORMATION -->
+      <div id="locationInfo" class="location-info">
+        <span class="location-indicator"></span>
+        <div>
+          <small>YOU ARE EXPLORING</small>
+          <strong id="locationName">HYDERABAD</strong>
+        </div>
+      </div>
+
+      <!-- MISSION INFORMATION -->
+      <aside id="missionPanel" class="mission-panel">
+        <div class="panel-heading">
+          <span>JOURNEY</span>
+          <span class="panel-status">ACTIVE</span>
+        </div>
+
+        <h3 id="missionTitle">Explore Hyderabad</h3>
+        <p id="missionDescription">
+          Start exploring the city and discover new locations.
+        </p>
+
+        <div class="mission-progress">
+          <div class="mission-progress-bar"></div>
+        </div>
+      </aside>
+
+      <!-- VEHICLE INFORMATION -->
+      <aside id="vehiclePanel" class="vehicle-panel">
+        <small>VEHICLE STATUS</small>
+        <h3 id="vehicleName">ON FOOT</h3>
+
+        <div class="vehicle-details">
+          <span>STATUS</span>
+          <strong id="vehicleStatus">READY</strong>
+        </div>
+      </aside>
+
+      <!-- MINI MAP PANEL -->
+      <aside id="mapPanel" class="map-panel">
+        <div class="map-heading">
+          <strong>LOCAL MAP</strong>
+          <span>HYD</span>
+        </div>
+
+        <div id="miniMap" class="mini-map">
+          <div class="map-road map-road-one"></div>
+          <div class="map-road map-road-two"></div>
+          <div class="map-road map-road-three"></div>
+          <div class="map-player-marker"></div>
+        </div>
+
+        <p id="mapLocation">CITY CENTER</p>
+      </aside>
+
+      <!-- INTERACTION MESSAGE -->
+      <div id="message" class="game-message">
+        Explore the city
+      </div>
+
+      <!-- CROSSHAIR -->
+      <div id="crosshair" class="crosshair"></div>
+
+      <!-- GAME NOTIFICATIONS -->
+      <div id="notifications" class="notifications">
+        <div id="notificationText"></div>
+      </div>
+
+      <!-- DAY NIGHT CONTROL -->
+      <div class="environment-controls">
+        <button id="dayNightButton" class="environment-button">
+          DAY / NIGHT
+        </button>
+      </div>
+
+      <!-- GAME CONTROLS GUIDE -->
+      <aside id="controlsGuide" class="controls-guide">
+        <div class="controls-title">CONTROLS</div>
+
+        <div class="control-row">
+          <span>W A S D</span>
+          <small>MOVE</small>
+        </div>
+
+        <div class="control-row">
+          <span>SHIFT</span>
+          <small>RUN</small>
+        </div>
+
+        <div class="control-row">
+          <span>MOUSE</span>
+          <small>LOOK AROUND</small>
+        </div>
+
+        <div class="control-row">
+          <span>N</span>
+          <small>DAY / NIGHT</small>
+        </div>
+
+        <div class="control-row">
+          <span>ESC</span>
+          <small>PAUSE</small>
+        </div>
+      </aside>
+
+    </section>
+
+    <!-- PAUSE MENU -->
+    <section id="pauseMenu" class="overlay-screen">
+      <div class="overlay-card">
+
+        <p class="overlay-label">GAME PAUSED</p>
+        <h2>PAUSE MENU</h2>
+
+        <div class="overlay-actions">
+          <button id="resumeButton" class="primary-button">
+            RESUME GAME
+          </button>
+
+          <button id="restartButton" class="secondary-button">
+            RESTART
+          </button>
+
+          <button id="pauseSettingsButton" class="secondary-button">
+            SETTINGS
+          </button>
+
+          <button id="exitButton" class="secondary-button">
+            MAIN MENU
+          </button>
+        </div>
+
+        <p class="overlay-hint">
+          Press ESC to resume
+        </p>
+
+      </div>
+    </section>
+
+    <!-- SETTINGS MENU -->
+    <section id="settingsMenu" class="overlay-screen">
+      <div class="overlay-card settings-card">
+
+        <div class="settings-header">
+          <div>
+            <p class="overlay-label">PREFERENCES</p>
+            <h2>SETTINGS</h2>
+          </div>
+
+          <button id="closeSettingsButton" class="close-button">
+            ×
+          </button>
+        </div>
+
+        <div class="settings-section">
+          <h3>DISPLAY</h3>
+
+          <label class="setting-row">
+            <span>Full Screen</span>
+            <button id="fullscreenButton" class="setting-button">
+              ENABLE
+            </button>
+          </label>
+
+          <label class="setting-row">
+            <span>Interface</span>
+            <select id="interfaceScale">
+              <option value="normal">Normal</option>
+              <option value="large">Large</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <h3>GAMEPLAY</h3>
+
+          <label class="setting-row">
+            <span>Camera Sensitivity</span>
+            <input
+              id="cameraSensitivity"
+              type="range"
+              min="1"
+              max="10"
+              value="5"
+            >
+          </label>
+
+          <label class="setting-row">
+            <span>Movement Sensitivity</span>
+            <input
+              id="movementSensitivity"
+              type="range"
+              min="1"
+              max="10"
+              value="5"
+            >
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <h3>AUDIO</h3>
+
+          <label class="setting-row">
+            <span>Master Volume</span>
+            <input
+              id="masterVolume"
+              type="range"
+              min="0"
+              max="100"
+              value="70"
+            >
+          </label>
+        </div>
+
+        <button id="saveSettingsButton" class="primary-button">
+          SAVE SETTINGS
+        </button>
+
+      </div>
+    </section>
+
+    <!-- CITY DISCOVERY MENU -->
+    <section id="cityMenu" class="overlay-screen">
+      <div class="overlay-card city-card">
+
+        <p class="overlay-label">CITY EXPLORATION</p>
+        <h2>DISCOVER HYDERABAD</h2>
+
+        <div class="city-list">
+
+          <article class="city-item">
+            <span class="city-number">01</span>
+            <div>
+              <h3>CHARMINAR</h3>
+              <p>Explore the historic city area.</p>
+            </div>
+            <span class="city-state">LOCATION</span>
+          </article>
+
+          <article class="city-item">
+            <span class="city-number">02</span>
+            <div>
+              <h3>HUSSAIN SAGAR</h3>
+              <p>Discover the lake surroundings.</p>
+            </div>
+            <span class="city-state">LOCATION</span>
+          </article>
+
+          <article class="city-item">
+            <span class="city-number">03</span>
+            <div>
+              <h3>HITEC CITY</h3>
+              <p>Explore the modern business district.</p>
+            </div>
+            <span class="city-state">LOCATION</span>
+          </article>
+
+          <article class="city-item">
+            <span class="city-number">04</span>
+            <div>
+              <h3>GOLCONDA</h3>
+              <p>Discover the historic surroundings.</p>
+            </div>
+            <span class="city-state">LOCATION</span>
+          </article>
+
+        </div>
+
+        <button id="closeCityButton" class="secondary-button">
+          CLOSE
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ABOUT MENU -->
+    <section id="aboutMenu" class="overlay-screen">
+      <div class="overlay-card">
+
+        <p class="overlay-label">ABOUT THIS PROJECT</p>
+        <h2>OPEN WORLD: HYDERABAD</h2>
+
+        <p class="about-description">
+          An independent city exploration game project
+          inspired by Hyderabad, India.
+        </p>
+
+        <div class="about-details">
+          <div>
+            <small>PROJECT</small>
+            <strong>OPEN WORLD</strong>
+          </div>
+
+          <div>
+            <small>SETTING</small>
+            <strong>HYDERABAD, INDIA</strong>
+          </div>
+
+          <div>
+            <small>VERSION</small>
+            <strong>0.1.0</strong>
+          </div>
+        </div>
+
+        <button id="closeAboutButton" class="secondary-button">
+          CLOSE
+        </button>
+
+      </div>
+    </section>
+
+    <!-- MOBILE CONTROLS -->
+    <div id="mobileControls" class="mobile-controls">
+
+      <div class="mobile-movement">
+        <button id="moveForward" class="mobile-control">▲</button>
+
+        <div class="mobile-middle">
+          <button id="moveLeft" class="mobile-control">◀</button>
+          <button id="moveBackward" class="mobile-control">▼</button>
+          <button id="moveRight" class="mobile-control">▶</button>
+        </div>
+      </div>
+
+      <div class="mobile-actions">
+        <button id="mobileRun" class="mobile-action">
+          RUN
+        </button>
+
+        <button id="mobilePause" class="mobile-action">
+          PAUSE
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ERROR DISPLAY -->
+    <div id="error" class="error-message">
+      <div class="error-content">
+        <strong>GAME ERROR</strong>
+        <p id="errorText">
+          Something went wrong while loading the city.
+        </p>
+        <button id="errorCloseButton">
+          CLOSE
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- GAME SCRIPT -->
   <script type="module" src="game.js"></script>
+
 </body>
 </html>
