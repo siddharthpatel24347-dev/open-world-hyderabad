@@ -2,42 +2,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OPEN WORLD CITY – 3D ADVENTURE</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OPEN WORLD CITY | Hyderabad</title>
+  <link rel="stylesheet" href="style.css">
   <script type="importmap">
     {
       "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
       }
     }
   </script>
 </head>
 <body>
-  <div id="loading">LOADING CITY...</div>
+  <div id="loading">
+    <h1>OPEN WORLD CITY</h1>
+    <p id="loadingText">Loading environment...</p>
+  </div>
 
   <div id="hud">
-    <div class="brand">OPEN WORLD CITY <span>3D ADVENTURE</span></div>
-    <div class="status">
+    <div class="logo">OPEN WORLD <span>HYDERABAD</span></div>
+    <div class="stats">
       <span id="clock">DAY</span>
-      <span id="speed">SPEED 0</span>
+      <span id="speed">0 KM/H</span>
     </div>
     <div class="mission">
       <b>FREE ROAM</b>
-      <p>Explore the city. Your adventure starts here.</p>
+      <p>Explore the city</p>
     </div>
     <div class="controls">
-      <b>CONTROLS</b>
-      <p>W A S D — Move</p>
-      <p>Mouse drag — Rotate camera</p>
-      <p>SHIFT — Run</p>
-      <p>N — Day / Night</p>
+      W A S D : Move<br>
+      SHIFT : Run<br>
+      Mouse : Camera<br>
+      N : Day / Night
     </div>
   </div>
 
-  <button id="dayNight">DAY / NIGHT</button>
-  <div id="crosshair">+</div>
+  <button id="nightButton">DAY / NIGHT</button>
+  <div id="error"></div>
 
   <script type="module" src="game.js"></script>
 </body>
